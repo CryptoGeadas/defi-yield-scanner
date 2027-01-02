@@ -6,6 +6,7 @@ export const TOOLS = [
   { id: "defi-yield-scanner", name: "DeFi Yield Scanner" },
   { id: "tokenized-rwa-tracker", name: "Tokenized RWA Tracker" },
   { id: "crypto-fundamentals", name: "Crypto Fundamentals" },
+  { id: "stablecoin-rails-monitor", name: "Stablecoin Rails Monitor" },
 ];
 const NAV = /<nav class="tool-nav" aria-label="Other tools">[\s\S]*?<\/nav>/;
 

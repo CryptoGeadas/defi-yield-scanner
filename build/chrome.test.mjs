@@ -41,3 +41,9 @@ test("tool links: the tool's own page lists the other tools; its methodology pag
   const crlf = `<nav class="tool-nav" aria-label="Other tools">\r\n old\r\n</nav>\r\n`;
   assert.ok(!/[^\r]\n/.test(applyToolNav(crlf, "defi-yield-scanner")), "a page keeps its own line endings");
 });
+
+test("tool links: this tool's page links to every other live tool, the Rails Monitor included (#75)", async () => {
+  const others = '<a href="/tokenized-rwa-tracker/">Tokenized RWA Tracker →</a><a href="/crypto-fundamentals/">Crypto Fundamentals →</a><a href="/stablecoin-rails-monitor/">Stablecoin Rails Monitor →</a>';
+  assert.ok(toolNav(TOOL).includes(`<span>${others}</span>`));
+  assert.ok((await pageText("index.html")).includes(others), "index.html carries the synced links");
+});
